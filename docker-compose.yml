@@ -1,0 +1,36 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DOCCHAT_QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./traces:/app/traces
+      - ./evals/results:/app/evals/results
+    depends_on:
+      - qdrant
+
+  ui:
+    build: .
+    environment:
+      DOCCHAT_API_URL: http://api:8000
+    command: ["streamlit", "run", "app/streamlit_app.py",
+              "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./evals/results:/app/evals/results
+    depends_on:
+      - api
+
+volumes:
+  qdrant_data:

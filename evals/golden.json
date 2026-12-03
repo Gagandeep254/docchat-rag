@@ -1,0 +1,284 @@
+[
+  {
+    "id": "pricing-team-annual",
+    "question": "How much does the Team plan cost per user if I pay annually?",
+    "reference_answer": "$7.50 per user per month when billed annually ($9 if paid monthly).",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["| Team | $9 | $7.50 |"],
+    "tags": ["pricing", "table"]
+  },
+  {
+    "id": "pricing-refund",
+    "question": "Can I get my money back if I cancel my yearly subscription after two weeks?",
+    "reference_answer": "Yes. New annual subscriptions have a 30-day money-back guarantee on the first payment; the workspace owner must contact billing within 30 days of purchase.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["30-day money-back guarantee"],
+    "tags": ["pricing", "paraphrase"]
+  },
+  {
+    "id": "pricing-monthly-refund",
+    "question": "Are monthly subscriptions refundable?",
+    "reference_answer": "No. Monthly subscriptions are not refundable, but they can be cancelled any time and stay active until the end of the paid month.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["Monthly subscriptions are not refundable"],
+    "tags": ["pricing"]
+  },
+  {
+    "id": "pricing-trial-card",
+    "question": "Do I need a credit card to start the free trial, and how long is it?",
+    "reference_answer": "No credit card is required; Team and Business plans have a 14-day free trial.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["14-day free trial", "No credit card is required"],
+    "tags": ["pricing", "multi-fact"]
+  },
+  {
+    "id": "pricing-nonprofit",
+    "question": "We are a charity. Is there a discount, and can we combine it with a coupon?",
+    "reference_answer": "Registered non-profits get 50% off Team and Business plans; discounts cannot be combined with promotional coupons.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["50% off Team and Business", "cannot be combined"],
+    "tags": ["pricing", "paraphrase"]
+  },
+  {
+    "id": "pricing-sso-plan",
+    "question": "Which is the cheapest plan that includes SAML single sign-on?",
+    "reference_answer": "The Business plan ($19 per user per month, or $16 billed annually).",
+    "sources": ["pricing_and_plans.md", "security_policy.md"],
+    "evidence": ["Business plan adds SAML single sign-on", "Business and Enterprise plans can enforce 2FA"],
+    "tags": ["pricing", "reasoning"]
+  },
+  {
+    "id": "pricing-failed-payment",
+    "question": "What happens if my card payment fails?",
+    "reference_answer": "The charge is retried 3 times over 10 days with emails to the owner; if all fail the workspace is downgraded to Free and data is kept for 90 days.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["retries the charge 3 times over 10 days"],
+    "tags": ["pricing"]
+  },
+  {
+    "id": "security-encryption",
+    "question": "How is our data encrypted at rest and in transit?",
+    "reference_answer": "AES-256 at rest (including backups) and TLS 1.3 in transit; keys are rotated every 90 days.",
+    "sources": ["security_policy.md"],
+    "evidence": ["encrypted with AES-256", "TLS 1.3"],
+    "tags": ["security", "multi-fact"]
+  },
+  {
+    "id": "security-backups",
+    "question": "How often are backups taken and how long are they kept?",
+    "reference_answer": "Every 6 hours, retained for 35 days in a separate region.",
+    "sources": ["security_policy.md"],
+    "evidence": ["backed up every 6 hours"],
+    "tags": ["security"]
+  },
+  {
+    "id": "security-hipaa",
+    "question": "Can we store patient health records in Kestrelbase?",
+    "reference_answer": "No. Kestrelbase is not HIPAA compliant and must not be used to store protected health information.",
+    "sources": ["security_policy.md"],
+    "evidence": ["not HIPAA compliant"],
+    "tags": ["security", "paraphrase"]
+  },
+  {
+    "id": "security-eu-hosting",
+    "question": "Can our data be hosted in Europe?",
+    "reference_answer": "Yes, on the Enterprise plan: EU hosting in Frankfurt, Germany, chosen at contract time (default hosting is US).",
+    "sources": ["security_policy.md", "pricing_and_plans.md"],
+    "evidence": ["EU hosting (Frankfurt, Germany)", "data residency choice (EU or US)"],
+    "tags": ["security"]
+  },
+  {
+    "id": "security-breach-notice",
+    "question": "How quickly will customers be told about a data breach?",
+    "reference_answer": "Without undue delay and within 72 hours of confirming the breach, with a post-incident report within 10 business days.",
+    "sources": ["security_policy.md"],
+    "evidence": ["within 72 hours of confirming the breach"],
+    "tags": ["security"]
+  },
+  {
+    "id": "security-lockout",
+    "question": "What happens after too many wrong password attempts?",
+    "reference_answer": "After 10 failed sign-in attempts the account is locked for 15 minutes.",
+    "sources": ["security_policy.md"],
+    "evidence": ["locked for 15 minutes"],
+    "tags": ["security", "paraphrase"]
+  },
+  {
+    "id": "api-error-4291",
+    "question": "What does error KB-4291 mean and how should my client handle it?",
+    "reference_answer": "Rate limit exceeded (HTTP 429). Back off exponentially and do not retry sooner than the Retry-After header.",
+    "sources": ["api_guide.md"],
+    "evidence": ["KB-4291"],
+    "tags": ["api", "keyword"]
+  },
+  {
+    "id": "api-error-4012",
+    "question": "KB-4012",
+    "reference_answer": "HTTP 401: the token has expired.",
+    "sources": ["api_guide.md"],
+    "evidence": ["KB-4012 | Token expired"],
+    "tags": ["api", "keyword", "short-query"]
+  },
+  {
+    "id": "api-rate-limit-business",
+    "question": "How many API requests per minute does a Business workspace get?",
+    "reference_answer": "3,000 requests per minute with a burst of 500.",
+    "sources": ["api_guide.md"],
+    "evidence": ["| Business | 3,000 | 500 |"],
+    "tags": ["api", "table"]
+  },
+  {
+    "id": "api-webhook-retries",
+    "question": "If my webhook endpoint is down, how many times will Kestrelbase retry delivery?",
+    "reference_answer": "Up to 5 times with exponential backoff (1 min, 5 min, 30 min, 2 h, 12 h); then the webhook is disabled and admins are emailed.",
+    "sources": ["api_guide.md"],
+    "evidence": ["retried up to 5 times"],
+    "tags": ["api"]
+  },
+  {
+    "id": "api-token-expiry",
+    "question": "When do personal access tokens expire?",
+    "reference_answer": "After 90 days by default; admins can set a different expiry up to 1 year.",
+    "sources": ["api_guide.md"],
+    "evidence": ["expire after 90 days"],
+    "tags": ["api"]
+  },
+  {
+    "id": "api-v2-eol",
+    "question": "When does API v2 stop working?",
+    "reference_answer": "API v2 reaches end of life on 31 January 2027, after which it returns HTTP 410 Gone.",
+    "sources": ["api_guide.md"],
+    "evidence": ["31 January 2027"],
+    "tags": ["api"]
+  },
+  {
+    "id": "hr-vacation",
+    "question": "How many vacation days do employees get, and can unused days be carried over?",
+    "reference_answer": "25 days per year plus public holidays; up to 5 unused days carry over and expire on 31 March.",
+    "sources": ["employee_handbook.md"],
+    "evidence": ["25 days of paid vacation", "Up to 5 unused vacation days"],
+    "tags": ["hr", "multi-fact"]
+  },
+  {
+    "id": "hr-home-office",
+    "question": "What budget do new hires get to set up their home office?",
+    "reference_answer": "A one-time home-office budget of $1,500.",
+    "sources": ["employee_handbook.md"],
+    "evidence": ["$1,500"],
+    "tags": ["hr"]
+  },
+  {
+    "id": "hr-meal-allowance",
+    "question": "What's the per diem for food on a business trip?",
+    "reference_answer": "$60 per day (or the local equivalent).",
+    "sources": ["employee_handbook.md"],
+    "evidence": ["$60"],
+    "tags": ["hr", "paraphrase"]
+  },
+  {
+    "id": "hr-parental",
+    "question": "How long is parental leave for a primary caregiver?",
+    "reference_answer": "20 weeks fully paid (secondary caregivers get 8 weeks), after 6 months of employment.",
+    "sources": ["employee_handbook.md"],
+    "evidence": ["20 weeks of fully paid parental leave"],
+    "tags": ["hr"]
+  },
+  {
+    "id": "sla-enterprise-uptime",
+    "question": "What uptime does the Enterprise plan guarantee?",
+    "reference_answer": "99.95% monthly uptime.",
+    "sources": ["service_level_agreement.md", "pricing_and_plans.md"],
+    "evidence": ["| Enterprise | 99.95% |", "99.95% uptime SLA"],
+    "tags": ["sla"]
+  },
+  {
+    "id": "sla-credit",
+    "question": "If uptime in a month was 97%, what service credit do we get?",
+    "reference_answer": "25% of the monthly fee (uptime below 99.0% but at least 95.0%), requested within 30 days and applied to future invoices.",
+    "sources": ["service_level_agreement.md"],
+    "evidence": ["Below 99.0% but at least 95.0% | 25%"],
+    "tags": ["sla", "reasoning", "table"]
+  },
+  {
+    "id": "sla-sev1-enterprise",
+    "question": "How fast does support respond to a Sev 1 outage for Enterprise customers?",
+    "reference_answer": "Within 15 minutes, 24/7.",
+    "sources": ["service_level_agreement.md"],
+    "evidence": ["15 minutes, 24/7"],
+    "tags": ["sla", "table"]
+  },
+  {
+    "id": "release-upload-limit",
+    "question": "What is the maximum file upload size on the Team plan?",
+    "reference_answer": "250 MB (Business and Enterprise were raised to 1 GB in version 4.1).",
+    "sources": ["release_notes.html"],
+    "evidence": ["keep a 250 MB limit"],
+    "tags": ["release-notes", "html"]
+  },
+  {
+    "id": "release-offline",
+    "question": "Which release added offline mode?",
+    "reference_answer": "Version 4.2, released 10 November 2026, for the macOS and Windows desktop apps.",
+    "sources": ["release_notes.html"],
+    "evidence": ["Offline mode for the desktop apps"],
+    "tags": ["release-notes", "html"]
+  },
+  {
+    "id": "followup-guests",
+    "question": "And how many guests can I invite on it?",
+    "history": [
+      {"role": "user", "content": "What does the Team plan include?"},
+      {"role": "assistant", "content": "The Team plan adds unlimited projects, 90 days of version history, guest access, Gantt timelines and email support."}
+    ],
+    "standalone_question": "How many guests can be invited on the Team plan?",
+    "reference_answer": "Up to 10 guests per workspace on the Team plan.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["up to 10 guests per workspace"],
+    "tags": ["follow-up", "pricing"]
+  },
+  {
+    "id": "followup-rpo",
+    "question": "What about the recovery time objective?",
+    "history": [
+      {"role": "user", "content": "What is the RPO for Kestrelbase backups?"},
+      {"role": "assistant", "content": "The recovery point objective (RPO) is 6 hours."}
+    ],
+    "standalone_question": "What is the recovery time objective (RTO) for Kestrelbase?",
+    "reference_answer": "The RTO is 4 hours.",
+    "sources": ["security_policy.md"],
+    "evidence": ["recovery time objective (RTO) is 4 hours"],
+    "tags": ["follow-up", "security"]
+  },
+  {
+    "id": "unanswerable-ceo",
+    "question": "Who is the CEO of Kestrelbase?",
+    "answerable": false,
+    "tags": ["unanswerable"]
+  },
+  {
+    "id": "pricing-paypal-false-premise",
+    "question": "What fee is charged when paying by PayPal?",
+    "reference_answer": "There is no PayPal fee because PayPal is not accepted; Kestrelbase accepts Visa, Mastercard, American Express and (for annual Business/Enterprise) bank transfer.",
+    "sources": ["pricing_and_plans.md"],
+    "evidence": ["PayPal and cryptocurrency are not accepted"],
+    "tags": ["pricing", "false-premise"]
+  },
+  {
+    "id": "unanswerable-ultimate-plan",
+    "question": "How much does the Ultimate plan cost?",
+    "answerable": false,
+    "tags": ["unanswerable", "false-premise"]
+  },
+  {
+    "id": "unanswerable-stock",
+    "question": "What was Kestrelbase's revenue last year?",
+    "answerable": false,
+    "tags": ["unanswerable"]
+  },
+  {
+    "id": "unanswerable-outside-knowledge",
+    "question": "What is the capital of Australia?",
+    "answerable": false,
+    "tags": ["unanswerable", "out-of-domain"]
+  }
+]
