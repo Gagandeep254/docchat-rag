@@ -10,5 +10,5 @@ echo.
 echo Indexing the sample documents (first run downloads ~200 MB of models)...
 docchat ingest data\docs
 echo.
-echo Done. Put your GEMINI_API_KEY in .env, then run start.bat
+echo Done. Choose an LLM in .env (free Gemini key, or Ollama with no key), then run start.bat
 pause

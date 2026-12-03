@@ -92,7 +92,7 @@ PRESETS: dict[str, Preset] = {
                    "openai/gpt-oss-120b", 2.0, "https://console.groq.com/keys"),
     "openrouter": Preset("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", None, 3.0,
                          "https://openrouter.ai/keys"),
-    "ollama": Preset("http://localhost:11434/v1", None, "qwen3:4b", 0.0,
+    "ollama": Preset("http://localhost:11434/v1", None, "qwen2.5:1.5b", 0.0,
                      "https://ollama.com/download"),
     "anthropic": Preset(None, "ANTHROPIC_API_KEY", "claude-opus-5-5", 0.0,
                         "https://console.anthropic.com"),
