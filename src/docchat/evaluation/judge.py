@@ -14,7 +14,9 @@ relevant) are scored deterministically, without the judge.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+import re
+
+from pydantic import BaseModel, Field, field_validator
 
 from docchat.evaluation.dataset import EvalCase, is_relevant
 from docchat.llm import LLM, generate_json
@@ -40,12 +42,36 @@ class Claim(BaseModel):
     claim: str
     supported: bool
 
+    @field_validator("supported", mode="before")
+    @classmethod
+    def _lenient_bool(cls, v):
+        # Small judge models write things like "supported=true" or "Yes".
+        if isinstance(v, str):
+            text = v.strip().lower()
+            if any(w in text for w in ("unsupported", "false", "no", "not")):
+                return False
+            if any(w in text for w in ("true", "yes", "supported")):
+                return True
+        return v
+
 
 class Verdict(BaseModel):
     claims: list[Claim] = Field(default_factory=list)
     relevance: int = Field(ge=1, le=5)
     correctness: int = Field(ge=1, le=5)
     reasoning: str = ""
+
+    @field_validator("relevance", "correctness", mode="before")
+    @classmethod
+    def _lenient_score(cls, v):
+        # Accept "4", "4/5" or 4.0 from small judge models; clamp to the 1-5 scale.
+        if isinstance(v, str) and (m := re.search(r"\d+(\.\d+)?", v)):
+            v = float(m.group())
+        if isinstance(v, float):
+            v = round(v)
+        if isinstance(v, int):
+            return min(5, max(1, v))
+        return v
 
 
 def judge_prompt(case: EvalCase, answer: Answer) -> str:

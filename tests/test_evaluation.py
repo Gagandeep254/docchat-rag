@@ -133,3 +133,13 @@ def test_citation_precision_is_deterministic():
                     abstained=False, trace_id="t")
     verdict = Verdict(claims=[], relevance=5, correctness=5).model_dump_json()
     assert judge_answer(FakeLLM(replies=[verdict]), CASE, answer)["citation_precision"] == 0.5
+
+
+def test_verdict_tolerates_small_model_formatting():
+    v = Verdict.model_validate({
+        "claims": [{"claim": "a", "supported": "supported=true"},
+                   {"claim": "b", "supported": "No"},
+                   {"claim": "c", "supported": "unsupported"}],
+        "relevance": "4/5", "correctness": 7})
+    assert [c.supported for c in v.claims] == [True, False, False]
+    assert (v.relevance, v.correctness) == (4, 5)

@@ -163,8 +163,11 @@ On Windows: run `setup.bat` once, then `start.bat`.
 With Docker (Qdrant server + API + UI):
 
 ```bash
-docker compose up --build
+docker compose up --build -d
+docker compose exec api docchat ingest data/docs   # index the sample documents into Qdrant
 ```
+
+UI on http://localhost:8501, API on http://localhost:8000/docs, Qdrant dashboard on http://localhost:6333/dashboard.
 
 > Embedded Qdrant allows one process at a time. Stop the API before running CLI commands against the same `./storage`, or point both at a Qdrant server with `DOCCHAT_QDRANT_URL`.
 

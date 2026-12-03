@@ -11,3 +11,4 @@ storage/
 traces/
 evals/results/
 evals/synthetic.json
+.fastembed_cache/
