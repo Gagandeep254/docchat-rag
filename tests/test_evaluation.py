@@ -120,3 +120,16 @@ def test_threshold_failures():
     fails = runner.check_thresholds(report, {"retrieval.hit": 0.8,
                                              "generation.faithfulness": 0.8})
     assert fails == ["retrieval.hit 0.500 < 0.8"]
+
+
+def test_citation_precision_is_deterministic():
+    from docchat.models import Citation, RetrievedChunk
+
+    good, bad = _c("kept 35 days"), _c("unrelated")
+    answer = Answer(question="q", standalone_question="q", answer="x [1][2]",
+                    citations=[Citation(1, "a.md", "t", None, None, good.id, ""),
+                               Citation(2, "a.md", "t", None, None, bad.id, "")],
+                    contexts=[RetrievedChunk(good, 1.0), RetrievedChunk(bad, 0.5)],
+                    abstained=False, trace_id="t")
+    verdict = Verdict(claims=[], relevance=5, correctness=5).model_dump_json()
+    assert judge_answer(FakeLLM(replies=[verdict]), CASE, answer)["citation_precision"] == 0.5

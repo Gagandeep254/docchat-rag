@@ -8,14 +8,15 @@ One judge call per answer returns a structured verdict:
 * relevance    — does the answer address the question? (1-5 -> 0-1)
 * correctness  — agreement with the human reference answer (1-5 -> 0-1)
 
-Abstention is scored deterministically, without the judge.
+Abstention and citation precision (share of cited chunks that are labelled
+relevant) are scored deterministically, without the judge.
 """
 
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from docchat.evaluation.dataset import EvalCase
+from docchat.evaluation.dataset import EvalCase, is_relevant
 from docchat.llm import LLM, generate_json
 from docchat.models import Answer
 from docchat.prompts import format_sources
@@ -64,6 +65,11 @@ def judge_answer(llm: LLM, case: EvalCase, answer: Answer) -> dict:
     if not case.answerable:
         # Nothing to judge: the right behaviour is to say "not in the documents".
         return result
+    if answer.citations:
+        by_id = {r.chunk.id: r.chunk for r in answer.contexts}
+        cited = [by_id[c.chunk_id] for c in answer.citations if c.chunk_id in by_id]
+        if cited:
+            result["citation_precision"] = sum(is_relevant(case, c) for c in cited) / len(cited)
     if answer.abstained:
         result.update(faithfulness=1.0, relevance=0.0, correctness=0.0,
                       judge_reasoning="Abstained on an answerable question.")

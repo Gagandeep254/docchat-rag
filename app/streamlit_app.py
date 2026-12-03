@@ -76,6 +76,8 @@ def stream_answer(payload: dict, holder: dict):
             event = json.loads(line[6:])
             if event["type"] == "token":
                 yield event["text"]
+            elif event["type"] == "replace":
+                holder["replace"] = event["text"]
             elif event["type"] == "done":
                 holder["answer"] = event["answer"]
             elif event["type"] == "error":
@@ -103,10 +105,15 @@ with chat_tab:
             holder: dict = {}
             payload = {"question": question, "history": history, "mode": mode,
                        "top_k": top_k, "sources": scope or None}
+            placeholder = st.empty()
             try:
-                text = st.write_stream(stream_answer(payload, holder))
+                with placeholder.container():
+                    text = st.write_stream(stream_answer(payload, holder))
             except httpx.HTTPStatusError as e:
                 text, holder["error"] = "", e.response.text
+            if holder.get("replace"):  # streamed text was unusable; show the final answer
+                text = holder["replace"]
+                placeholder.markdown(text)
             if holder.get("error"):
                 st.error(holder["error"])
             if holder.get("answer"):

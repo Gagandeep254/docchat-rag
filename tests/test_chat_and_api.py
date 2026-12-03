@@ -85,3 +85,37 @@ def test_api_key_required_when_configured(make_system, monkeypatch):
     client = TestClient(api.app)
     assert client.get("/documents").status_code == 401
     assert client.get("/documents", headers={"X-API-Key": "s3cret"}).status_code == 200
+
+
+def test_citation_only_output_becomes_abstention(make_system):
+    """Small models sometimes answer with just "[1]"; that must not reach the user."""
+    llm = FakeLLM(default="[1]")
+    system = make_system(llm)
+    system.ingest_path(DOCS)
+    events = list(system.chat.ask_stream("Who is the CEO?"))
+    kinds = [e["type"] for e in events]
+    assert "replace" in kinds and kinds[-1] == "done"
+    answer = events[-1]["answer"]
+    assert answer.abstained and answer.answer == prompts.NO_ANSWER
+    assert answer.citations == []
+
+
+def test_relevance_gate_skips_llm(make_system, settings):
+    llm = FakeLLM()
+    system = make_system(llm)
+    system.ingest_path(DOCS)
+    system.settings.min_rerank_score = 2.0  # overlap reranker scores are within 0..1
+    answer = system.chat.ask("backups", mode="hybrid_rerank")
+    assert answer.abstained and llm.calls == []
+    system.settings.min_rerank_score = None
+    assert not system.chat.ask("backups", mode="hybrid_rerank").abstained
+
+
+def test_finalize_and_abstention_detection():
+    from docchat.chat import finalize, has_substance
+
+    assert not has_substance("[1][2].")
+    assert has_substance("Yes [1].")
+    assert has_substance("Backups run every 6 hours [1].")
+    assert finalize("  [1] ") == prompts.NO_ANSWER
+    assert is_abstention("Sorry. " + prompts.NO_ANSWER)

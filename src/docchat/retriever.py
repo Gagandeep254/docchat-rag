@@ -91,4 +91,10 @@ class Retriever:
             r.rerank_score = s
             r.score = s
         candidates.sort(key=lambda r: r.score, reverse=True)
+        # Context pruning: drop passages the cross-encoder judges irrelevant, so they
+        # cannot distract the LLM. The best passage is always kept; whether it is good
+        # enough to answer from is decided by the chat engine's relevance gate.
+        floor = self.settings.min_rerank_score
+        if floor is not None:
+            candidates = candidates[:1] + [r for r in candidates[1:] if r.score >= floor]
         return candidates[:top_k]

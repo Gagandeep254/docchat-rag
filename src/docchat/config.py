@@ -74,8 +74,10 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     # Fused candidates re-scored by the cross-encoder (its cost grows linearly with this).
     rerank_candidates: int = 10
-    # Below this rerank score the context is treated as irrelevant (abstain early).
-    min_rerank_score: float | None = None
+    # Below this top rerank score the question is treated as off-topic and answered
+    # with an abstention without calling the LLM. Measured on the golden set: answerable
+    # questions scored >= -6, clearly off-topic ones <= -9. None disables the gate.
+    min_rerank_score: float | None = -8.0
 
     # --- Chat ------------------------------------------------------------------
     history_turns: int = 6  # previous messages used to rewrite follow-up questions

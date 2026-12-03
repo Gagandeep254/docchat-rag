@@ -105,6 +105,8 @@ def cmd_chat(args) -> int:
         for event in chat.ask_stream(question, history, mode=args.mode):
             if event["type"] == "token":
                 print(event["text"], end="", flush=True)
+            elif event["type"] == "replace":
+                print("\r\033[K" + "bot> " + event["text"], end="", flush=True)
             elif event["type"] == "done":
                 answer = event["answer"]
         print()

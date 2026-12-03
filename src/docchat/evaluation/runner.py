@@ -95,6 +95,7 @@ def eval_generation(system: RAGSystem, judge: LLM, cases: list[EvalCase],
         "abstention_accuracy": mean([1.0 if r["abstention_correct"] else 0.0 for r in ok]),
         "citation_rate": mean([1.0 if r["has_citation"] else 0.0 for r in ok
                                if r.get("has_citation") is not None]),
+        "citation_precision": mean([r.get("citation_precision") for r in answerable]),
         "latency_ms": mean([r["latency_ms"] for r in ok]),
         "avg_tokens": mean([r["tokens"] for r in ok]),
         "errors": len(per_case) - len(ok),

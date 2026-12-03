@@ -24,7 +24,19 @@ CITATION_RE = re.compile(r"\[(\d{1,2})\]")
 
 
 def is_abstention(answer: str) -> bool:
-    return answer.strip().lower().startswith(prompts.NO_ANSWER[:40].lower())
+    return prompts.NO_ANSWER[:40].lower() in answer.lower()
+
+
+def has_substance(answer: str) -> bool:
+    """False for empty or citation-only output such as "[1]" (seen from small models)."""
+    # Any real word counts: "Yes [1]." is a valid (short) answer.
+    return bool(re.search(r"[A-Za-z0-9]", CITATION_RE.sub(" ", answer)))
+
+
+def finalize(answer: str) -> str:
+    """Normalise model output: an answer with no content becomes an explicit abstention."""
+    answer = answer.strip()
+    return answer if has_substance(answer) else prompts.NO_ANSWER
 
 
 def extract_citations(answer: str, contexts: list[RetrievedChunk]
@@ -84,7 +96,11 @@ class ChatEngine:
     def ask_stream(self, question: str, history: list[dict] | None = None,
                    mode: RetrievalMode | None = None, top_k: int | None = None,
                    sources: list[str] | None = None) -> Iterator[dict[str, Any]]:
-        """Yield events: ``sources`` once, ``token`` many times, then ``done``."""
+        """Yield events: ``sources`` once, ``token`` many times, then ``done``.
+
+        A ``replace`` event before ``done`` means the streamed text was unusable
+        (e.g. a bare "[1]") and clients should show ``text`` instead.
+        """
         trace_id = uuid.uuid4().hex[:12]
         timings: dict[str, float] = {}
         usage_before = self.llm.usage.snapshot()
@@ -111,7 +127,12 @@ class ChatEngine:
                                "content": prompts.answer_prompt(standalone, contexts)}]):
                 parts.append(delta)
                 yield {"type": "token", "text": delta}
-            text = "".join(parts).strip()
+            streamed = "".join(parts).strip()
+            text = finalize(streamed)
+            if text != streamed:
+                # The streamed tokens were not a usable answer; tell clients to replace them.
+                log.warning("unusable model output %r replaced with abstention", streamed[:80])
+                yield {"type": "replace", "text": text}
         timings["generate_ms"] = _ms(t)
         timings["total_ms"] = _ms(t0)
 
