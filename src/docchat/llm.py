@@ -263,32 +263,57 @@ class OpenAICompatLLM:
 # --------------------------------------------------------------------------- JSON output
 
 
-def _extract_json(text: str) -> str:
-    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
-    if fenced:
-        return fenced.group(1)
-    start, end = text.find("{"), text.rfind("}")
-    if start == -1 or end <= start:
+def _json_objects(text: str) -> list[dict]:
+    """Every top-level JSON object in ``text``, in order.
+
+    Models may wrap JSON in prose or a code fence, or emit several objects in a
+    row; each one is decoded on its own instead of spanning first "{" to last "}".
+    """
+    decoder = json.JSONDecoder()
+    found: list[dict] = []
+    pos = text.find("{")
+    while pos != -1:
+        try:
+            obj, end = decoder.raw_decode(text, pos)
+        except json.JSONDecodeError:
+            pos = text.find("{", pos + 1)
+            continue
+        if isinstance(obj, dict):
+            found.append(obj)
+        pos = text.find("{", end)
+    return found
+
+
+def parse_json_as(text: str, schema: type[T]) -> T:
+    """The first JSON object in ``text`` that validates against ``schema``."""
+    objects = _json_objects(text)
+    if not objects:
         raise ValueError("no JSON object in response")
-    return text[start:end + 1]
+    first_error: ValidationError | None = None
+    for obj in objects:
+        try:
+            return schema.model_validate(obj)
+        except ValidationError as e:
+            first_error = first_error or e
+    raise first_error
 
 
 def generate_json(llm: LLM, *, system: str, prompt: str, schema: type[T],
-                  attempts: int = 2) -> T:
-    """Ask for a JSON object matching ``schema``; validate and retry once on failure.
+                  attempts: int = 3) -> T:
+    """Ask for a JSON object matching ``schema``; validate, and retry with the error.
 
     Plain prompting + validation works the same on every provider (some
     OpenAI-compatible servers do not support constrained JSON output).
     """
     schema_json = json.dumps(schema.model_json_schema(), separators=(",", ":"))
-    full_system = (f"{system}\n\nRespond with ONLY a JSON object (no prose, no code fence) "
+    full_system = (f"{system}\n\nRespond with ONLY one JSON object (no prose, no code fence) "
                    f"that validates against this JSON schema:\n{schema_json}")
     messages = [{"role": "user", "content": prompt}]
     last_error: Exception | None = None
     for _ in range(attempts):
         text = llm.generate(system=full_system, messages=messages)
         try:
-            return schema.model_validate_json(_extract_json(text))
+            return parse_json_as(text, schema)
         except (ValueError, ValidationError) as e:
             last_error = e
             messages = [*messages, {"role": "assistant", "content": text},

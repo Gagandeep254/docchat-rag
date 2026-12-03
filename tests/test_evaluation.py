@@ -143,3 +143,15 @@ def test_verdict_tolerates_small_model_formatting():
         "relevance": "4/5", "correctness": 7})
     assert [c.supported for c in v.claims] == [True, False, False]
     assert (v.relevance, v.correctness) == (4, 5)
+
+
+def test_parse_json_picks_the_object_that_fits():
+    """Regression: a judge emitted a claim object followed by the verdict."""
+    from docchat.llm import parse_json_as
+
+    good = Verdict(claims=[Claim(claim="a", supported=True)], relevance=4,
+                   correctness=3).model_dump_json()
+    text = 'Claims:\n{"claim": "x", "supported": "supported=true"}\nVerdict:\n' + good + " done"
+    assert parse_json_as(text, Verdict).correctness == 3
+    with pytest.raises(ValueError):
+        parse_json_as("no json here", Verdict)
