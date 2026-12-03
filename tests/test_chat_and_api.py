@@ -118,4 +118,8 @@ def test_finalize_and_abstention_detection():
     assert has_substance("Yes [1].")
     assert has_substance("Backups run every 6 hours [1].")
     assert finalize("  [1] ") == prompts.NO_ANSWER
+    # A citation to a source that was never given is removed, valid ones stay.
+    assert finalize("EOL is 31 January 2027 [3].", n_sources=2) == "EOL is 31 January 2027."
+    assert finalize("A [1] and B [2].", n_sources=2) == "A [1] and B [2]."
+    assert finalize("[3]", n_sources=2) == prompts.NO_ANSWER
     assert is_abstention("Sorry. " + prompts.NO_ANSWER)

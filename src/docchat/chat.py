@@ -33,9 +33,19 @@ def has_substance(answer: str) -> bool:
     return bool(re.search(r"[A-Za-z0-9]", CITATION_RE.sub(" ", answer)))
 
 
-def finalize(answer: str) -> str:
-    """Normalise model output: an answer with no content becomes an explicit abstention."""
+def finalize(answer: str, n_sources: int | None = None) -> str:
+    """Normalise model output before it is shown.
+
+    * Citation markers that point at no source (e.g. "[3]" when two sources
+      were given) are removed, so the answer never shows a dangling reference.
+    * An answer with no content (e.g. a bare "[1]") becomes an explicit abstention.
+    """
     answer = answer.strip()
+    if n_sources is not None:
+        answer = CITATION_RE.sub(
+            lambda m: m.group(0) if 1 <= int(m.group(1)) <= n_sources else "", answer)
+        answer = re.sub(r"[ \t]+([.,;:!?])", r"\1", answer)
+        answer = re.sub(r"[ \t]{2,}", " ", answer).strip()
     return answer if has_substance(answer) else prompts.NO_ANSWER
 
 
@@ -116,6 +126,7 @@ class ChatEngine:
                "contexts": [c.to_dict() for c in contexts]}
 
         t = time.perf_counter()
+        invalid: list[int] = []  # citation numbers the model made up (kept in the trace)
         if self._gate(contexts):
             text = prompts.NO_ANSWER
             yield {"type": "token", "text": text}
@@ -128,15 +139,16 @@ class ChatEngine:
                 parts.append(delta)
                 yield {"type": "token", "text": delta}
             streamed = "".join(parts).strip()
-            text = finalize(streamed)
+            _, invalid = extract_citations(streamed, contexts)
+            text = finalize(streamed, n_sources=len(contexts))
             if text != streamed:
-                # The streamed tokens were not a usable answer; tell clients to replace them.
-                log.warning("unusable model output %r replaced with abstention", streamed[:80])
+                # The streamed text needed cleaning; tell clients to show the final version.
+                log.warning("model output %r normalised to %r", streamed[:80], text[:80])
                 yield {"type": "replace", "text": text}
         timings["generate_ms"] = _ms(t)
         timings["total_ms"] = _ms(t0)
 
-        citations, invalid = extract_citations(text, contexts)
+        citations, _ = extract_citations(text, contexts)
         usage_after = self.llm.usage.snapshot()
         answer = Answer(
             question=question, standalone_question=standalone, answer=text,
