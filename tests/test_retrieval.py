@@ -60,3 +60,31 @@ def test_pdf_ingestion(make_system):
     doc = load_bytes("blank.pdf", buf.getvalue())
     assert doc.pages == []  # blank PDF -> nothing to index, no crash
     assert make_system().ingestor.ingest(doc).status == "empty"
+
+
+def test_reset_persists_on_disk(tmp_path):
+    """Regression: on Windows, dropping an embedded collection left old points on disk."""
+    from docchat.embeddings import HashEmbedder, HashSparse
+    from docchat.store import VectorStore
+
+    chunks = [_chunk("a"), _chunk("b")]
+    for i, c in enumerate(chunks):
+        c.id = f"00000000-0000-0000-0000-00000000000{i}"
+    store = VectorStore.connect(url=None, path=tmp_path, collection="c", dim=384)
+    texts = [c.text for c in chunks]
+    store.upsert(chunks, HashEmbedder().embed_documents(texts),
+                 HashSparse().encode_documents(texts))
+    store.reset()
+    assert store.count() == 0
+    store.client.close()
+    reopened = VectorStore.connect(url=None, path=tmp_path, collection="c", dim=384)
+    assert reopened.count() == 0
+
+
+def test_config_change_triggers_reindex(make_system):
+    system = make_system()
+    body = b"# Notes\n\n" + b"Some sentence about launch codes. " * 60
+    assert system.ingest_upload("n.md", body).status == "indexed"
+    assert system.ingest_upload("n.md", body).status == "unchanged"
+    system.settings.chunk_size = 300  # same file, different chunking
+    assert system.ingest_upload("n.md", body).status == "updated"

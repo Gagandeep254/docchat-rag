@@ -72,6 +72,8 @@ class Settings(BaseSettings):
     top_k: int = 5  # chunks given to the LLM
     candidate_k: int = 20  # candidates per retriever before fusion / reranking
     rrf_k: int = 60
+    # Fused candidates re-scored by the cross-encoder (its cost grows linearly with this).
+    rerank_candidates: int = 10
     # Below this rerank score the context is treated as irrelevant (abstain early).
     min_rerank_score: float | None = None
 

@@ -85,9 +85,10 @@ class Retriever:
         if reranker is None:
             raise ValueError("retrieval mode 'hybrid_rerank' needs a reranker")
 
-        scores = reranker.score(query, [r.chunk.embedding_text() for r in fused])
-        for r, s in zip(fused, scores, strict=True):
+        candidates = fused[:max(self.settings.rerank_candidates, top_k)]
+        scores = reranker.score(query, [r.chunk.embedding_text() for r in candidates])
+        for r, s in zip(candidates, scores, strict=True):
             r.rerank_score = s
             r.score = s
-        fused.sort(key=lambda r: r.score, reverse=True)
-        return fused[:top_k]
+        candidates.sort(key=lambda r: r.score, reverse=True)
+        return candidates[:top_k]

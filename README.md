@@ -33,7 +33,7 @@ DocChat handles those cases, and **measures** them:
 | Follow-up questions retrieve nothing | **Query rewriting** turns "and for monthly plans?" into a standalone query using chat history |
 | Hallucinations | Grounded prompt, **mandatory [n] citations**, explicit abstention, prompt-injection guard on document text |
 | "Did my change help?" | **Evaluation harness**: retrieval metrics for every retrieval mode + LLM-as-judge faithfulness, correctness and abstention, with a CI quality gate |
-| Re-uploading a file duplicates it | **Idempotent ingestion** keyed by file + content hash; changed files replace their old chunks |
+| Re-uploading a file duplicates it | **Idempotent ingestion** keyed by file name + a fingerprint of content and chunking config; changed files replace their old chunks |
 | Debugging a bad answer | Every request writes a **JSON trace**: rewritten query, retrieved chunks with dense/BM25/rerank ranks, timings, tokens |
 
 ## Architecture
@@ -63,7 +63,7 @@ flowchart LR
 | Vector DB | **Qdrant** | Native dense + sparse vectors and payload filters. Same code runs **embedded** (no server, data in `./storage`) or against a **Qdrant server** (docker compose) |
 | Embeddings | `BAAI/bge-small-en-v1.5` via FastEmbed | Strong retrieval quality at 384 dims; ONNX on CPU, free, no API key |
 | Keyword search | `Qdrant/bm25` sparse vectors, IDF applied by Qdrant | Exact-term recall that dense vectors lack |
-| Reranker | `ms-marco-MiniLM-L-6-v2` cross-encoder | Reads query and passage together; big precision gain for ~tens of ms |
+| Reranker | `ms-marco-MiniLM-L-6-v2` cross-encoder | Reads query and passage together; re-scores the top 10 fused candidates |
 | LLM | Gemini (free) · Groq (free) · Ollama (local) · Claude | One small `LLM` protocol, two backends: the Anthropic SDK and any OpenAI-compatible endpoint |
 | Serving | FastAPI (JSON + Server-Sent Events streaming) · Streamlit UI | |
 
@@ -94,16 +94,27 @@ Each run writes `evals/results/<timestamp>/report.md` + `report.json`; the Strea
 
 ### Results on the sample corpus
 
-Retrieval eval on the 31 answerable golden cases (26 chunks indexed, CPU only):
+Retrieval eval on the 31 answerable golden cases (51 chunks indexed, laptop CPU):
 
 | mode | hit@1 | recall@1 | hit@5 | MRR@5 | nDCG@5 | latency |
 |---|---|---|---|---|---|---|
-| dense | 0.968 | 0.919 | 1.000 | 0.979 | 0.981 | 15 ms |
-| sparse (BM25) | 0.935 | 0.887 | 1.000 | 0.953 | 0.964 | 2 ms |
-| hybrid (RRF) | 0.968 | 0.919 | 1.000 | 0.984 | 0.986 | 17 ms |
-| **hybrid + rerank** | **1.000** | **0.952** | 1.000 | **1.000** | **1.000** | ~1.7 s |
+| dense | **1.000** | **0.952** | 1.000 | **1.000** | **0.996** | 16 ms |
+| sparse (BM25) | 0.903 | 0.855 | 1.000 | 0.937 | 0.952 | 3 ms |
+| hybrid (RRF) | 0.968 | 0.919 | 1.000 | 0.984 | 0.984 | 20 ms |
+| hybrid + rerank | 0.968 | 0.919 | 1.000 | 0.984 | 0.988 | ~0.8 s |
 
-The sample corpus is small, so every mode finds the right chunk somewhere in the top 5. What separates the modes is **ranking**: only hybrid + rerank puts the right chunk first on every question. The cost is latency: on a laptop CPU the cross-encoder takes ~1.7 s to score 20 candidates. Use `hybrid` when latency matters more, or lower `DOCCHAT_CANDIDATE_K`.
+How to read this:
+
+- Every mode finds the right chunk within the top 5, so the modes differ only in **ranking**.
+- On this small, clean corpus dense retrieval alone ranks best. Each hybrid mode misses one question at rank 1 (BM25 pulls "meal allowance" toward the pricing page; the reranker confuses webhook retries with card-payment retries).
+- At 31 questions, one question is ~3 points, so these differences are **not** statistically meaningful. Telling the modes apart needs a larger, harder corpus; the harness is built for that, and the setting is one environment variable away.
+
+What the eval changed in the system:
+
+| change | measured effect |
+|---|---|
+| Section-aware chunking (split at headings first) | dense hit@1 0.968 → 1.000; one topic per chunk, cleaner citations |
+| Rerank only the top 10 fused candidates instead of 20 | latency 1.9 s → 0.8 s with identical scores (checked at both settings) |
 
 Generation metrics (faithfulness, correctness, abstention) need an LLM key: run `docchat eval` after setting one.
 
@@ -166,7 +177,7 @@ All settings are environment variables (or `.env`) with the `DOCCHAT_` prefix �
 ```
 src/docchat/
   loaders.py        PDF / DOCX / Markdown / HTML -> text with page numbers
-  chunking.py       structure-aware recursive chunker with overlap + section tracking
+  chunking.py       section-aware recursive chunker with overlap + heading breadcrumbs
   embeddings.py     FastEmbed dense, BM25 sparse, cross-encoder (+ offline test doubles)
   store.py          Qdrant collection with dense + sparse vectors
   ingest.py         idempotent ingestion (content hashing, stale-chunk removal)

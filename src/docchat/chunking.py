@@ -1,11 +1,17 @@
-"""Structure-aware recursive chunking with overlap.
+"""Section-aware recursive chunking with overlap.
 
-Text is split on the strongest boundary available (Markdown heading, blank
-line, line, sentence, word) until every piece fits, then neighbouring pieces
-are greedily merged back up to ``chunk_size`` characters. Consecutive chunks
-share up to ``chunk_overlap`` characters so facts on a boundary are not lost.
-Character offsets are preserved exactly, and each chunk records the Markdown
-section it belongs to.
+1. The text is first cut into sections at Markdown headings, so a chunk never
+   straddles two topics. Each section knows its heading breadcrumb
+   (e.g. ``What each plan includes > Team``). Sections too short to stand on
+   their own (a heading followed directly by a sub-heading) are joined to the
+   next section, which keeps the parent heading as context.
+2. Each section is split on the strongest boundary available (blank line,
+   line, sentence, word) until every piece fits, then neighbouring pieces are
+   greedily merged back up to ``chunk_size`` characters. Consecutive chunks of
+   a section share up to ``chunk_overlap`` characters so facts on a boundary
+   are not lost.
+
+Character offsets into the page text are preserved exactly.
 """
 
 from __future__ import annotations
@@ -25,6 +31,8 @@ SEPARATORS = [
     re.compile(r" "),
 ]
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+# Bump when chunking logic changes, so existing documents get re-indexed.
+CHUNKER_VERSION = 2
 NAMESPACE = uuid.UUID("6f0c1c6e-2d55-4b8e-9a43-3c1f0b2a7d10")
 
 
@@ -89,16 +97,42 @@ def split_text(text: str, chunk_size: int = 900, chunk_overlap: int = 150
     return deduped
 
 
-def _section_at(headings: list[tuple[int, str]], start: int, body: str) -> str | None:
-    # A heading at the very start of the chunk names it; otherwise the latest
-    # heading before the chunk does.
-    section = None
-    for pos, title in headings:
-        if pos <= start + min(len(body) // 3, 120):
-            section = title
-        else:
-            break
-    return section
+MIN_SECTION_CHARS = 150  # body shorter than this is joined to the next section
+
+
+def split_sections(text: str, doc_title: str | None = None
+                   ) -> list[tuple[int, int, str | None]]:
+    """Return ``(start, end, breadcrumb)`` for each section of ``text``."""
+    marks = list(HEADING_RE.finditer(text))
+    if not marks:
+        return [(0, len(text), None)]
+    sections: list[tuple[int, int, str | None]] = []
+    if text[:marks[0].start()].strip():  # text before the first heading
+        sections.append((0, marks[0].start(), None))
+    stack: list[tuple[int, str]] = []  # (level, title) of the open headings
+    for i, m in enumerate(marks):
+        level = len(m.group(0)) - len(m.group(0).lstrip("#"))
+        while stack and stack[-1][0] >= level:
+            stack.pop()
+        stack.append((level, m.group(1)))
+        path = [t for _, t in stack if t != doc_title]
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        sections.append((m.start(), end, " > ".join(path) or None))
+
+    # Join sections whose body is too short to be useful on its own forward.
+    merged: list[tuple[int, int, str | None]] = []
+    carry: int | None = None
+    for j, (a, b, path) in enumerate(sections):
+        start = a if carry is None else carry
+        heading_line, _, body = text[a:b].partition("\n")
+        if path is None:  # text before the first heading has no heading line
+            body = heading_line + body
+        if len(body.strip()) < MIN_SECTION_CHARS and j + 1 < len(sections):
+            carry = start
+            continue
+        merged.append((start, b, path))
+        carry = None
+    return merged
 
 
 def chunk_document(doc: LoadedDocument, chunk_size: int = 900, chunk_overlap: int = 150
@@ -106,15 +140,14 @@ def chunk_document(doc: LoadedDocument, chunk_size: int = 900, chunk_overlap: in
     doc_id = doc_id_for(doc.source)
     chunks: list[Chunk] = []
     for page, text in doc.pages:
-        headings = [(m.start(), m.group(1)) for m in HEADING_RE.finditer(text)]
-        for start, body in split_text(text, chunk_size, chunk_overlap):
-            index = len(chunks)
-            section = _section_at(headings, start, body)
-            if section == doc.title:
-                section = None
-            chunks.append(Chunk(
-                id=str(uuid.uuid5(NAMESPACE, f"{doc_id}:{index}")),
-                doc_id=doc_id, source=doc.source, title=doc.title, text=body,
-                chunk_index=index, page=page, section=section, start_char=start,
-            ))
+        for sec_start, sec_end, section in split_sections(text, doc.title):
+            for offset, body in split_text(text[sec_start:sec_end], chunk_size,
+                                           chunk_overlap):
+                index = len(chunks)
+                chunks.append(Chunk(
+                    id=str(uuid.uuid5(NAMESPACE, f"{doc_id}:{index}")),
+                    doc_id=doc_id, source=doc.source, title=doc.title, text=body,
+                    chunk_index=index, page=page, section=section,
+                    start_char=sec_start + offset,
+                ))
     return chunks

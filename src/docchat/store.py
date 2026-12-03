@@ -66,6 +66,13 @@ class VectorStore:
                                              models.PayloadSchemaType.KEYWORD)
 
     def reset(self) -> None:
+        if isinstance(self.client, _Locked):
+            # Embedded mode: deleting the collection folder fails silently on
+            # Windows while its storage file is open, and the old points come
+            # back. Deleting the points themselves is reliable everywhere.
+            self.client.delete(self.collection, wait=True,
+                               points_selector=models.FilterSelector(filter=models.Filter()))
+            return
         if self.client.collection_exists(self.collection):
             self.client.delete_collection(self.collection)
         self.ensure_collection()
