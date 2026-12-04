@@ -124,14 +124,14 @@ What the eval changed in the system:
 | Relevance gate at rerank score −8 | answerable questions all scored ≥ −6 and clearly off-topic ones ≤ −9, so off-topic questions are declined in ~1 s with no LLM call and no answerable question is blocked |
 | Context pruning at the same floor | precision@5 0.226 → 0.623; recall@5 1.000 → 0.968 (the two phrases dropped repeat facts that the kept top passage already contains) |
 
-Generation metrics (faithfulness, correctness, abstention) need an LLM key: run `docchat eval` after setting one.
+Generation metrics (faithfulness, correctness, abstention, citation precision) need an LLM: run `docchat eval` with any provider below (Ollama works without a key; a larger model such as Gemini gives far more reliable answers than a 1.5B local model).
 
 ## Quick start
 
 Requires Python 3.11+. The first run downloads ~200 MB of embedding and reranker models.
 
 ```bash
-git clone https://github.com/<your-user>/docchat-rag.git && cd docchat-rag
+git clone https://github.com/Gagandeep254/docchat-rag.git && cd docchat-rag
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 cp .env.example .env              # then pick an LLM below
