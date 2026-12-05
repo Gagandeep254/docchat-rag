@@ -1,8 +1,8 @@
-# 📚 DocChat — production-style RAG over your documents
+# 📚 DocChat: production-style RAG over your documents
 
 > Upload PDFs, Word files, Markdown or HTML and chat with them. Answers are grounded in your documents with numbered citations, the system says "I couldn't find that" instead of guessing, and a built-in evaluation harness measures retrieval and answer quality on every change.
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Vector DB](https://img.shields.io/badge/vector%20DB-Qdrant-DC244C) ![LLM](https://img.shields.io/badge/LLM-Gemini%20(free)%20%7C%20Groq%20%7C%20Ollama%20%7C%20Claude-orange) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+[![CI](https://github.com/Gagandeep254/docchat-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Gagandeep254/docchat-rag/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Vector DB](https://img.shields.io/badge/vector%20DB-Qdrant-DC244C) ![LLM](https://img.shields.io/badge/LLM-Gemini%20(free)%20%7C%20Groq%20%7C%20Ollama%20%7C%20Claude-orange) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ```text
 you> Can I get my money back if I cancel my yearly plan after two weeks?
@@ -76,13 +76,13 @@ flowchart LR
 
 The evaluation harness is the core of the project: every retrieval or prompt change is a measurable experiment.
 
-**Golden set** — [evals/golden.json](evals/golden.json): 35 hand-written cases over the sample corpus covering paraphrases, exact keyword/code lookups, table lookups, multi-fact answers, follow-up questions with chat history, false-premise questions and unanswerable questions.
+**Golden set**: [evals/golden.json](evals/golden.json): 35 hand-written cases over the sample corpus covering paraphrases, exact keyword/code lookups, table lookups, multi-fact answers, follow-up questions with chat history, false-premise questions and unanswerable questions.
 
-Relevance is labelled by **evidence phrases**, not chunk ids — a retrieved chunk counts as relevant if it comes from the right file and contains the evidence text. Labels therefore survive any change to chunk size or overlap, and a unit test checks every evidence phrase still exists in the corpus.
+Relevance is labelled by **evidence phrases**, not chunk ids. A retrieved chunk counts as relevant if it comes from the right file and contains the evidence text. Labels therefore survive any change to chunk size or overlap, and a unit test checks every evidence phrase still exists in the corpus.
 
 | Stage | Metric | How |
 |---|---|---|
-| Retrieval | hit@k, MRR, context precision, context recall, nDCG | Deterministic, free — run for **all four retrieval modes** side by side |
+| Retrieval | hit@k, MRR, context precision, context recall, nDCG | Deterministic, free; run for **all four retrieval modes** side by side |
 | Generation | **Faithfulness** | LLM judge splits the answer into atomic claims and checks each against the retrieved context (hallucination rate = 1 − faithfulness) |
 | | Answer relevance, correctness | LLM judge, 1-5 scale vs. the question / the reference answer |
 | | Abstention accuracy | Deterministic: did it decline exactly the unanswerable questions? |
@@ -187,7 +187,7 @@ Set `DOCCHAT_API_KEY` to require an `X-API-Key` header on every request.
 
 ## Configuration
 
-All settings are environment variables (or `.env`) with the `DOCCHAT_` prefix — see [config.py](src/docchat/config.py) and [.env.example](.env.example). The most useful:
+All settings are environment variables (or `.env`) with the `DOCCHAT_` prefix. See [config.py](src/docchat/config.py) and [.env.example](.env.example). The most useful:
 
 | Variable | Default | |
 |---|---|---|

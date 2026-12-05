@@ -21,6 +21,14 @@ from docchat.retriever import Retriever
 log = logging.getLogger(__name__)
 
 CITATION_RE = re.compile(r"\[(\d{1,2})\]")
+GROUPED_CITATION_RE = re.compile(r"\[(\d{1,2}(?:\s*,\s*\d{1,2})+)\]")
+
+
+def split_grouped_citations(answer: str) -> str:
+    """"[1, 2]" -> "[1][2]": larger models often group markers, and every other step
+    (source list, dangling-marker removal) works on single markers."""
+    return GROUPED_CITATION_RE.sub(
+        lambda m: "".join(f"[{n.strip()}]" for n in m.group(1).split(",")), answer)
 
 
 def is_abstention(answer: str) -> bool:
@@ -40,7 +48,7 @@ def finalize(answer: str, n_sources: int | None = None) -> str:
       were given) are removed, so the answer never shows a dangling reference.
     * An answer with no content (e.g. a bare "[1]") becomes an explicit abstention.
     """
-    answer = answer.strip()
+    answer = split_grouped_citations(answer.strip())
     if n_sources is not None:
         answer = CITATION_RE.sub(
             lambda m: m.group(0) if 1 <= int(m.group(1)) <= n_sources else "", answer)
@@ -53,7 +61,7 @@ def extract_citations(answer: str, contexts: list[RetrievedChunk]
                       ) -> tuple[list[Citation], list[int]]:
     """Map [n] markers to source chunks. Returns (valid citations, invalid numbers)."""
     seen: list[int] = []
-    for m in CITATION_RE.finditer(answer):
+    for m in CITATION_RE.finditer(split_grouped_citations(answer)):
         n = int(m.group(1))
         if n not in seen:
             seen.append(n)

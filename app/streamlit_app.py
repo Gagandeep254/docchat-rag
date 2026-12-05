@@ -136,7 +136,7 @@ with docs_tab:
         st.rerun()
     if docs:
         st.dataframe([{k: d[k] for k in ("source", "title", "chunks", "pages")} for d in docs],
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
         target = st.selectbox("Delete a document", [""] + [d["source"] for d in docs])
         if target and st.button(f"Delete {target}"):
             api("DELETE", f"/documents/{target}")
@@ -153,7 +153,7 @@ with eval_tab:
         st.subheader("Retrieval — mode comparison")
         st.dataframe([{"mode": m, **{k: v for k, v in r["metrics"].items()}}
                       for m, r in report["retrieval"].items()],
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
         if gen := report.get("generation"):
             st.subheader(f"Answer quality (`{gen['mode']}`)")
             cols = st.columns(5)
@@ -164,7 +164,7 @@ with eval_tab:
             st.dataframe([{k: c.get(k) for k in ("id", "answerable", "abstained",
                                                  "faithfulness", "correctness",
                                                  "judge_reasoning")}
-                          for c in gen["cases"]], use_container_width=True, hide_index=True)
+                          for c in gen["cases"]], width="stretch", hide_index=True)
         if report["failures"]:
             st.error("Quality gate failed: " + "; ".join(report["failures"]))
         else:

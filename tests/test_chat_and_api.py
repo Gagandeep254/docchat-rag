@@ -123,3 +123,12 @@ def test_finalize_and_abstention_detection():
     assert finalize("A [1] and B [2].", n_sources=2) == "A [1] and B [2]."
     assert finalize("[3]", n_sources=2) == prompts.NO_ANSWER
     assert is_abstention("Sorry. " + prompts.NO_ANSWER)
+
+
+def test_grouped_citations_are_split_and_listed():
+    from docchat.chat import finalize, split_grouped_citations
+
+    assert split_grouped_citations("Rate limit exceeded [1, 2].") == "Rate limit exceeded [1][2]."
+    assert split_grouped_citations("A [1,3] B [2]") == "A [1][3] B [2]"
+    # A grouped marker with a made-up source keeps only the real one.
+    assert finalize("Rate limit exceeded [1, 7].", n_sources=2) == "Rate limit exceeded [1]."
