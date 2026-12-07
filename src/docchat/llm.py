@@ -106,10 +106,15 @@ def resolved_model(settings: Settings, judge: bool = False) -> str | None:
     return settings.model or PRESETS[settings.provider].default_model
 
 
+def provider_key(env_name: str) -> str:
+    """The API key from the environment, without the stray spaces a paste can bring."""
+    return os.environ.get(env_name, "").strip().strip("'\"")
+
+
 def missing_setup(settings: Settings) -> str | None:
     """A human-readable setup problem, or None when the provider is ready."""
     preset = PRESETS[settings.provider]
-    key = os.environ.get(preset.key_env, "") if preset.key_env else "-"
+    key = provider_key(preset.key_env) if preset.key_env else "-"
     if not key or key.startswith("your-"):  # unset, or the .env.example placeholder
         where = f" Get a key at {preset.key_url}" if preset.key_url else ""
         return f"{preset.key_env} is not set for provider '{settings.provider}'.{where}"
@@ -132,7 +137,7 @@ def make_llm(settings: Settings, judge: bool = False) -> LLM:
     return OpenAICompatLLM(
         model=model,
         base_url=settings.base_url or preset.base_url,
-        api_key=os.environ.get(preset.key_env, "") if preset.key_env else "ollama",
+        api_key=provider_key(preset.key_env) if preset.key_env else "ollama",
         max_tokens=settings.max_tokens,
         min_interval_s=interval,
     )
@@ -219,12 +224,23 @@ class OpenAICompatLLM:
     def _messages(self, system: str, messages: list[dict]) -> list[dict]:
         return [{"role": "system", "content": system}, *messages]
 
+    def _create(self, system: str, messages: list[dict], **kwargs):
+        import openai
+
+        try:
+            return self.client.chat.completions.create(
+                model=self.model, messages=self._messages(system, messages),
+                max_tokens=self.max_tokens, **kwargs)
+        except (openai.AuthenticationError, openai.PermissionDeniedError,
+                openai.BadRequestError, openai.NotFoundError) as e:
+            # Gemini answers a wrong key with a bare "Error code: 400"; say what to check.
+            raise LLMError(f"The model provider rejected the request (HTTP {e.status_code}). "
+                           f"Check that the API key is correct and that the model "
+                           f"'{self.model}' exists. Details: {e}") from e
+
     def generate(self, *, system: str, messages: list[dict]) -> str:
         self._wait_turn()
-        resp = self.client.chat.completions.create(
-            model=self.model, messages=self._messages(system, messages),
-            max_tokens=self.max_tokens,
-        )
+        resp = self._create(system, messages)
         usage = getattr(resp, "usage", None)
         self.usage.add(getattr(usage, "prompt_tokens", 0), getattr(usage, "completion_tokens", 0))
         if not resp.choices:
@@ -235,10 +251,7 @@ class OpenAICompatLLM:
 
     def stream(self, *, system: str, messages: list[dict]) -> Iterator[str]:
         self._wait_turn()
-        stream = self.client.chat.completions.create(
-            model=self.model, messages=self._messages(system, messages),
-            max_tokens=self.max_tokens, stream=True,
-        )
+        stream = self._create(system, messages, stream=True)
         in_think = False
         n_out = 0
         for chunk in stream:
