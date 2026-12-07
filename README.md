@@ -6,19 +6,15 @@
 
 **Live demo:** https://gagandeep-docchat.streamlit.app (read-only, with six sample documents about a fictional company; the first load after a quiet spell takes about a minute)
 
-```text
-you> Can I get my money back if I cancel my yearly plan after two weeks?
-bot> Yes. New annual subscriptions come with a 30-day money-back guarantee on the
-     first payment; the workspace owner must email billing within 30 days of the
-     purchase [1]. Refunds go back to the original payment method within 5-10
-     business days [1].
-     [1] pricing_and_plans.md
+![DocChat answering a refund question with a cited source](docs/images/chat.png)
 
-you> and for monthly plans?
-bot> Monthly subscriptions are not refundable, but you can cancel at any time and
-     the plan stays active until the end of the paid month [1].
-     (searched for: Are monthly Kestrelbase subscriptions refundable?)
-```
+| An exact code that embeddings alone would blur | A question the documents can't answer |
+|---|---|
+| ![KB-4291 found by both dense and BM25 search](docs/images/chat-error-code.png) | ![DocChat says it couldn't find the answer](docs/images/chat-not-found.png) |
+| **The indexed documents** | **The evaluation tab: every retrieval mode, side by side** |
+| ![The six sample documents](docs/images/documents.png) | ![Retrieval metrics and the quality gate](docs/images/evaluation.png) |
+
+All five are from the live demo above.
 
 ---
 
