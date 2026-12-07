@@ -199,6 +199,19 @@ class ClaudeLLM:
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 
+def provider_message(error: Exception) -> str:
+    """The provider's own reason for an error. Gemini sends it inside a list, which the
+    OpenAI SDK doesn't unpack, so its str() is only "Error code: 400"."""
+    body = getattr(error, "body", None)
+    if isinstance(body, list) and body:
+        body = body[0]
+    if isinstance(body, dict):
+        inner = body.get("error", body)
+        if isinstance(inner, dict) and inner.get("message"):
+            return str(inner["message"])
+    return str(error)
+
+
 class OpenAICompatLLM:
     def __init__(self, model: str, base_url: str | None, api_key: str, max_tokens: int = 4096,
                  min_interval_s: float = 0.0, max_retries: int = 6, client: object | None = None):
@@ -234,9 +247,9 @@ class OpenAICompatLLM:
         except (openai.AuthenticationError, openai.PermissionDeniedError,
                 openai.BadRequestError, openai.NotFoundError) as e:
             # Gemini answers a wrong key with a bare "Error code: 400"; say what to check.
-            raise LLMError(f"The model provider rejected the request (HTTP {e.status_code}). "
-                           f"Check that the API key is correct and that the model "
-                           f"'{self.model}' exists. Details: {e}") from e
+            raise LLMError(f"The model provider rejected the request (HTTP {e.status_code}): "
+                           f"{provider_message(e)}. Check that the API key is correct and that "
+                           f"the model '{self.model}' exists.") from e
 
     def generate(self, *, system: str, messages: list[dict]) -> str:
         self._wait_turn()

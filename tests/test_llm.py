@@ -18,8 +18,9 @@ def test_pasted_key_spaces_and_quotes_are_ignored(monkeypatch):
 
 def rejecting_client(status: int):
     request = httpx.Request("POST", "https://example.test/chat/completions")
+    body = [{"error": {"code": status, "message": "Please pass a valid API key"}}]  # Gemini
     error = {400: openai.BadRequestError, 401: openai.AuthenticationError}[status](
-        f"Error code: {status}", response=httpx.Response(status, request=request), body=None)
+        f"Error code: {status}", response=httpx.Response(status, request=request), body=body)
 
     def create(**_):
         raise error
@@ -33,5 +34,5 @@ def test_a_rejected_key_gives_a_clear_error(status):
                           client=rejecting_client(status))
     with pytest.raises(LLMError, match="Check that the API key is correct"):
         llm.generate(system="s", messages=[{"role": "user", "content": "hi"}])
-    with pytest.raises(LLMError, match=f"HTTP {status}"):
+    with pytest.raises(LLMError, match=f"HTTP {status}.*Please pass a valid API key"):
         list(llm.stream(system="s", messages=[{"role": "user", "content": "hi"}]))
