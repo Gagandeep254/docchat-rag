@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/Gagandeep254/docchat-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Gagandeep254/docchat-rag/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Vector DB](https://img.shields.io/badge/vector%20DB-Qdrant-DC244C) ![LLM](https://img.shields.io/badge/LLM-Gemini%20(free)%20%7C%20Groq%20%7C%20Ollama%20%7C%20Claude-orange) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
+**Live demo:** https://gagandeep-docchat.streamlit.app (read-only, with six sample documents about a fictional company; the first load after a quiet spell takes about a minute)
+
 ```text
 you> Can I get my money back if I cancel my yearly plan after two weeks?
 bot> Yes. New annual subscriptions come with a 30-day money-back guarantee on the
@@ -170,6 +172,19 @@ docker compose exec api docchat ingest data/docs   # index the sample documents 
 UI on http://localhost:8501, API on http://localhost:8000/docs, Qdrant dashboard on http://localhost:6333/dashboard.
 
 > Embedded Qdrant allows one process at a time. Stop the API before running CLI commands against the same `./storage`, or point both at a Qdrant server with `DOCCHAT_QDRANT_URL`.
+
+### Hosting it for free
+
+The live demo runs on Streamlit Community Cloud with a single process. When no API answers at `localhost:8000`, the Streamlit app starts the API inside its own process, so `streamlit run app/streamlit_app.py` is all a host needs (it installs `app/requirements.txt`). I set these secrets on the host:
+
+```toml
+DOCCHAT_DEMO_MODE = "true"          # index data/docs on start; uploads and deletes return 403
+DOCCHAT_PROVIDER = "gemini"
+DOCCHAT_MODEL = "gemini-flash-lite-latest"
+GEMINI_API_KEY = "..."
+```
+
+Demo mode keeps a public instance read-only, so one visitor can't delete or replace the documents everyone else is asking about.
 
 ## REST API
 
