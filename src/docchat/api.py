@@ -29,7 +29,19 @@ app = FastAPI(title="DocChat RAG API", version=__version__,
 
 @lru_cache
 def get_system() -> RAGSystem:
-    return RAGSystem(get_settings())
+    settings = get_settings()
+    system = RAGSystem(settings)
+    if settings.demo_mode and system.store.count() == 0 and settings.demo_docs.is_dir():
+        # A fresh demo host starts with an empty index: load the sample documents once.
+        system.ingest_path(settings.demo_docs)
+    return system
+
+
+def writable() -> None:
+    """Uploads and deletes are switched off in the public demo."""
+    if get_settings().demo_mode:
+        raise HTTPException(403, "This public demo is read-only. Run DocChat locally to "
+                                 "add your own documents.")
 
 
 def require_api_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
@@ -63,7 +75,7 @@ def health() -> dict:
     system = get_system()
     return {"status": "ok", "version": __version__, "chunks": system.store.count(),
             "provider": settings.provider, "llm_ready": missing_setup(settings) is None,
-            "retrieval_mode": settings.retrieval_mode,
+            "retrieval_mode": settings.retrieval_mode, "demo_mode": settings.demo_mode,
             "vector_db": "qdrant-server" if settings.qdrant_url else "qdrant-embedded"}
 
 
@@ -72,7 +84,7 @@ def list_documents() -> list[dict]:
     return get_system().store.list_documents()
 
 
-@app.post("/documents", dependencies=[Auth])
+@app.post("/documents", dependencies=[Auth, Depends(writable)])
 async def upload_documents(files: Annotated[list[UploadFile], File()],
                            force: bool = False) -> list[dict]:
     system = get_system()
@@ -89,7 +101,7 @@ async def upload_documents(files: Annotated[list[UploadFile], File()],
     return results
 
 
-@app.delete("/documents/{source}", dependencies=[Auth])
+@app.delete("/documents/{source}", dependencies=[Auth, Depends(writable)])
 def delete_document(source: str) -> dict:
     system = get_system()
     doc_id = doc_id_for(source)

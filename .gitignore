@@ -9,6 +9,7 @@ venv/
 .env
 storage/
 traces/
-evals/results/
+evals/results/*
+!evals/results/latest.json
 evals/synthetic.json
 .fastembed_cache/

@@ -1,0 +1,1836 @@
+{
+  "timestamp": "2026-12-05T09:23:15",
+  "n_cases": 35,
+  "n_answerable": 31,
+  "top_k": 5,
+  "primary_mode": "hybrid_rerank",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "sparse_model": "Qdrant/bm25",
+    "chunk_size": 900,
+    "chunk_overlap": 150,
+    "chunks_indexed": 51
+  },
+  "retrieval": {
+    "dense": {
+      "metrics": {
+        "hit": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.996,
+        "precision": 0.2258,
+        "recall": 1.0,
+        "latency_ms": 62.6316
+      },
+      "cases": [
+        {
+          "id": "pricing-team-annual",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#3",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#2",
+            "employee_handbook.md#4"
+          ]
+        },
+        {
+          "id": "pricing-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#7",
+            "security_policy.md#5",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "pricing-monthly-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#7",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#11"
+          ]
+        },
+        {
+          "id": "pricing-trial-card",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#10",
+            "service_level_agreement.md#3"
+          ]
+        },
+        {
+          "id": "pricing-nonprofit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#9",
+            "pricing_and_plans.md#2",
+            "employee_handbook.md#5",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "pricing-sso-plan",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#4",
+            "security_policy.md#5",
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#5"
+          ]
+        },
+        {
+          "id": "pricing-failed-payment",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#7"
+          ]
+        },
+        {
+          "id": "security-encryption",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#2",
+            "security_policy.md#3",
+            "api_guide.md#1",
+            "security_policy.md#5",
+            "security_policy.md#10"
+          ]
+        },
+        {
+          "id": "security-backups",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "security_policy.md#10",
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#11",
+            "api_guide.md#5"
+          ]
+        },
+        {
+          "id": "security-hipaa",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#1",
+            "security_policy.md#0",
+            "service_level_agreement.md#6",
+            "security_policy.md#6",
+            "security_policy.md#3"
+          ]
+        },
+        {
+          "id": "security-eu-hosting",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.8772153153380493,
+          "retrieved": [
+            "security_policy.md#3",
+            "security_policy.md#2",
+            "release_notes.html#1",
+            "pricing_and_plans.md#5",
+            "security_policy.md#1"
+          ]
+        },
+        {
+          "id": "security-breach-notice",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#9",
+            "security_policy.md#0",
+            "service_level_agreement.md#6",
+            "security_policy.md#8",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "security-lockout",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#7",
+            "security_policy.md#9",
+            "pricing_and_plans.md#11",
+            "security_policy.md#5",
+            "api_guide.md#5"
+          ]
+        },
+        {
+          "id": "api-error-4291",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "api_guide.md#2",
+            "service_level_agreement.md#4",
+            "service_level_agreement.md#6",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "api-error-4012",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "security_policy.md#5",
+            "service_level_agreement.md#6",
+            "api_guide.md#1",
+            "employee_handbook.md#0"
+          ]
+        },
+        {
+          "id": "api-rate-limit-business",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#2",
+            "service_level_agreement.md#5",
+            "release_notes.html#1",
+            "security_policy.md#5",
+            "service_level_agreement.md#1"
+          ]
+        },
+        {
+          "id": "api-webhook-retries",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#5",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#2",
+            "service_level_agreement.md#6",
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "api-token-expiry",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#1",
+            "security_policy.md#5",
+            "api_guide.md#7",
+            "security_policy.md#10",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "api-v2-eol",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#7",
+            "release_notes.html#1",
+            "api_guide.md#3",
+            "api_guide.md#0",
+            "service_level_agreement.md#6"
+          ]
+        },
+        {
+          "id": "hr-vacation",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#2",
+            "employee_handbook.md#6",
+            "employee_handbook.md#5",
+            "employee_handbook.md#3",
+            "employee_handbook.md#1"
+          ]
+        },
+        {
+          "id": "hr-home-office",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#4",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#5",
+            "employee_handbook.md#6"
+          ]
+        },
+        {
+          "id": "hr-meal-allowance",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#6",
+            "pricing_and_plans.md#1",
+            "employee_handbook.md#4",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#4"
+          ]
+        },
+        {
+          "id": "hr-parental",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#3",
+            "employee_handbook.md#2",
+            "security_policy.md#5",
+            "employee_handbook.md#1",
+            "employee_handbook.md#7"
+          ]
+        },
+        {
+          "id": "sla-enterprise-uptime",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#5",
+            "service_level_agreement.md#1",
+            "service_level_agreement.md#5",
+            "pricing_and_plans.md#4",
+            "service_level_agreement.md#3"
+          ]
+        },
+        {
+          "id": "sla-credit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#3",
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#5",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "sla-sev1-enterprise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#5",
+            "service_level_agreement.md#6",
+            "security_policy.md#9",
+            "pricing_and_plans.md#5",
+            "pricing_and_plans.md#11"
+          ]
+        },
+        {
+          "id": "release-upload-limit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#1",
+            "pricing_and_plans.md#3",
+            "api_guide.md#2",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "release-offline",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#0",
+            "release_notes.html#1",
+            "release_notes.html#2",
+            "service_level_agreement.md#4",
+            "api_guide.md#8"
+          ]
+        },
+        {
+          "id": "followup-guests",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#9",
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#5"
+          ]
+        },
+        {
+          "id": "followup-rpo",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "service_level_agreement.md#5",
+            "service_level_agreement.md#6",
+            "service_level_agreement.md#2",
+            "pricing_and_plans.md#11"
+          ]
+        },
+        {
+          "id": "pricing-paypal-false-premise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#8"
+          ]
+        }
+      ]
+    },
+    "sparse": {
+      "metrics": {
+        "hit": 1.0,
+        "mrr": 0.9366,
+        "ndcg": 0.9522,
+        "precision": 0.2855,
+        "recall": 0.9839,
+        "latency_ms": 6.8752
+      },
+      "cases": [
+        {
+          "id": "pricing-team-annual",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#3",
+            "security_policy.md#1",
+            "security_policy.md#8",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "pricing-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "employee_handbook.md#2",
+            "employee_handbook.md#7",
+            "security_policy.md#5",
+            "employee_handbook.md#3"
+          ]
+        },
+        {
+          "id": "pricing-monthly-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#0",
+            "pricing_and_plans.md#7",
+            "service_level_agreement.md#3"
+          ]
+        },
+        {
+          "id": "pricing-trial-card",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#3",
+            "security_policy.md#7",
+            "api_guide.md#1"
+          ]
+        },
+        {
+          "id": "pricing-nonprofit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#9"
+          ]
+        },
+        {
+          "id": "pricing-sso-plan",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#4",
+            "security_policy.md#5",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#5"
+          ]
+        },
+        {
+          "id": "pricing-failed-payment",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#6",
+            "service_level_agreement.md#4"
+          ]
+        },
+        {
+          "id": "security-encryption",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#2",
+            "pricing_and_plans.md#5",
+            "api_guide.md#0",
+            "security_policy.md#10",
+            "security_policy.md#3"
+          ]
+        },
+        {
+          "id": "security-backups",
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.5,
+          "retrieved": [
+            "security_policy.md#7",
+            "employee_handbook.md#3",
+            "security_policy.md#4",
+            "security_policy.md#10",
+            "security_policy.md#2"
+          ]
+        },
+        {
+          "id": "security-hipaa",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#1",
+            "security_policy.md#4",
+            "security_policy.md#2",
+            "api_guide.md#8",
+            "api_guide.md#0"
+          ]
+        },
+        {
+          "id": "security-eu-hosting",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#3",
+            "security_policy.md#10",
+            "security_policy.md#0",
+            "security_policy.md#4",
+            "security_policy.md#1"
+          ]
+        },
+        {
+          "id": "security-breach-notice",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#9",
+            "security_policy.md#7",
+            "security_policy.md#3",
+            "security_policy.md#10",
+            "security_policy.md#2"
+          ]
+        },
+        {
+          "id": "security-lockout",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#7",
+            "pricing_and_plans.md#11"
+          ]
+        },
+        {
+          "id": "api-error-4291",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "api-error-4012",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "api-rate-limit-business",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#2",
+            "api_guide.md#5",
+            "service_level_agreement.md#1",
+            "employee_handbook.md#2",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "api-webhook-retries",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#5",
+            "pricing_and_plans.md#11",
+            "api_guide.md#4",
+            "api_guide.md#2",
+            "release_notes.html#1"
+          ]
+        },
+        {
+          "id": "api-token-expiry",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#1",
+            "api_guide.md#3",
+            "security_policy.md#5",
+            "security_policy.md#6",
+            "security_policy.md#9"
+          ]
+        },
+        {
+          "id": "api-v2-eol",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#7",
+            "release_notes.html#1",
+            "employee_handbook.md#1",
+            "employee_handbook.md#7",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "hr-vacation",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#2",
+            "employee_handbook.md#5",
+            "employee_handbook.md#1",
+            "api_guide.md#5",
+            "employee_handbook.md#6"
+          ]
+        },
+        {
+          "id": "hr-home-office",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#4",
+            "api_guide.md#1",
+            "employee_handbook.md#5",
+            "employee_handbook.md#2",
+            "release_notes.html#1"
+          ]
+        },
+        {
+          "id": "hr-meal-allowance",
+          "hit": 1.0,
+          "mrr": 0.2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.38685280723454163,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "api_guide.md#2",
+            "pricing_and_plans.md#3",
+            "service_level_agreement.md#1",
+            "employee_handbook.md#6"
+          ]
+        },
+        {
+          "id": "hr-parental",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#3",
+            "security_policy.md#7",
+            "security_policy.md#4",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "sla-enterprise-uptime",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#5",
+            "service_level_agreement.md#0",
+            "pricing_and_plans.md#8",
+            "pricing_and_plans.md#4"
+          ]
+        },
+        {
+          "id": "sla-credit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#3",
+            "service_level_agreement.md#1",
+            "service_level_agreement.md#0",
+            "service_level_agreement.md#2",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "sla-sev1-enterprise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#5",
+            "security_policy.md#5",
+            "security_policy.md#3",
+            "api_guide.md#5",
+            "security_policy.md#2"
+          ]
+        },
+        {
+          "id": "release-upload-limit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#1",
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#0"
+          ]
+        },
+        {
+          "id": "release-offline",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#0",
+            "release_notes.html#2",
+            "pricing_and_plans.md#7",
+            "release_notes.html#1",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "followup-guests",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#0",
+            "service_level_agreement.md#0"
+          ]
+        },
+        {
+          "id": "followup-rpo",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "employee_handbook.md#2",
+            "service_level_agreement.md#5",
+            "employee_handbook.md#0",
+            "security_policy.md#10"
+          ]
+        },
+        {
+          "id": "pricing-paypal-false-premise",
+          "hit": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.6309297535714575,
+          "retrieved": [
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#7",
+            "security_policy.md#1"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "hit": 1.0,
+        "mrr": 0.9839,
+        "ndcg": 0.9841,
+        "precision": 0.2258,
+        "recall": 1.0,
+        "latency_ms": 57.8603
+      },
+      "cases": [
+        {
+          "id": "pricing-team-annual",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#3",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#2",
+            "employee_handbook.md#6"
+          ]
+        },
+        {
+          "id": "pricing-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "employee_handbook.md#2",
+            "security_policy.md#5",
+            "security_policy.md#4",
+            "pricing_and_plans.md#10"
+          ]
+        },
+        {
+          "id": "pricing-monthly-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#7",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#0"
+          ]
+        },
+        {
+          "id": "pricing-trial-card",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#10"
+          ]
+        },
+        {
+          "id": "pricing-nonprofit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#9",
+            "pricing_and_plans.md#2",
+            "employee_handbook.md#5",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "pricing-sso-plan",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#4",
+            "security_policy.md#5",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#5",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "pricing-failed-payment",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#10",
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#4",
+            "api_guide.md#3"
+          ]
+        },
+        {
+          "id": "security-encryption",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#2",
+            "security_policy.md#3",
+            "security_policy.md#10",
+            "security_policy.md#4",
+            "security_policy.md#0"
+          ]
+        },
+        {
+          "id": "security-backups",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "security_policy.md#10",
+            "security_policy.md#2",
+            "security_policy.md#7",
+            "employee_handbook.md#3"
+          ]
+        },
+        {
+          "id": "security-hipaa",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#1",
+            "security_policy.md#0",
+            "pricing_and_plans.md#0",
+            "security_policy.md#4",
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "security-eu-hosting",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 0.8772153153380493,
+          "retrieved": [
+            "security_policy.md#3",
+            "security_policy.md#2",
+            "security_policy.md#1",
+            "pricing_and_plans.md#5",
+            "security_policy.md#0"
+          ]
+        },
+        {
+          "id": "security-breach-notice",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#9",
+            "security_policy.md#0",
+            "security_policy.md#3",
+            "security_policy.md#10",
+            "security_policy.md#6"
+          ]
+        },
+        {
+          "id": "security-lockout",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#7",
+            "pricing_and_plans.md#11",
+            "security_policy.md#9",
+            "security_policy.md#5",
+            "api_guide.md#5"
+          ]
+        },
+        {
+          "id": "api-error-4291",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "api_guide.md#2",
+            "service_level_agreement.md#4",
+            "service_level_agreement.md#6",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "api-error-4012",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "security_policy.md#5",
+            "api_guide.md#2",
+            "service_level_agreement.md#6",
+            "api_guide.md#1"
+          ]
+        },
+        {
+          "id": "api-rate-limit-business",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#2",
+            "service_level_agreement.md#5",
+            "service_level_agreement.md#1",
+            "api_guide.md#5",
+            "pricing_and_plans.md#3"
+          ]
+        },
+        {
+          "id": "api-webhook-retries",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#5",
+            "pricing_and_plans.md#11",
+            "api_guide.md#2",
+            "release_notes.html#1",
+            "service_level_agreement.md#5"
+          ]
+        },
+        {
+          "id": "api-token-expiry",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#1",
+            "security_policy.md#5",
+            "security_policy.md#10",
+            "api_guide.md#3",
+            "employee_handbook.md#2"
+          ]
+        },
+        {
+          "id": "api-v2-eol",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#7",
+            "release_notes.html#1",
+            "api_guide.md#0",
+            "api_guide.md#3",
+            "api_guide.md#8"
+          ]
+        },
+        {
+          "id": "hr-vacation",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#2",
+            "employee_handbook.md#5",
+            "employee_handbook.md#6",
+            "employee_handbook.md#1",
+            "employee_handbook.md#3"
+          ]
+        },
+        {
+          "id": "hr-home-office",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#4",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#8",
+            "api_guide.md#1",
+            "pricing_and_plans.md#1"
+          ]
+        },
+        {
+          "id": "hr-meal-allowance",
+          "hit": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.6309297535714575,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "employee_handbook.md#6",
+            "pricing_and_plans.md#3",
+            "employee_handbook.md#2",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "hr-parental",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#3",
+            "employee_handbook.md#2",
+            "security_policy.md#4",
+            "security_policy.md#7",
+            "security_policy.md#5"
+          ]
+        },
+        {
+          "id": "sla-enterprise-uptime",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#5",
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#4",
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#3"
+          ]
+        },
+        {
+          "id": "sla-credit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#3",
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#5",
+            "service_level_agreement.md#0",
+            "pricing_and_plans.md#4"
+          ]
+        },
+        {
+          "id": "sla-sev1-enterprise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#5",
+            "service_level_agreement.md#6",
+            "security_policy.md#5",
+            "api_guide.md#5",
+            "pricing_and_plans.md#5"
+          ]
+        },
+        {
+          "id": "release-upload-limit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#1",
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#6",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "release-offline",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#0",
+            "release_notes.html#2",
+            "release_notes.html#1",
+            "api_guide.md#7",
+            "pricing_and_plans.md#7"
+          ]
+        },
+        {
+          "id": "followup-guests",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2",
+            "pricing_and_plans.md#6",
+            "pricing_and_plans.md#9",
+            "pricing_and_plans.md#0"
+          ]
+        },
+        {
+          "id": "followup-rpo",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "service_level_agreement.md#5",
+            "pricing_and_plans.md#11",
+            "service_level_agreement.md#6",
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "pricing-paypal-false-premise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#10",
+            "service_level_agreement.md#3",
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#1",
+            "pricing_and_plans.md#7"
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "metrics": {
+        "hit": 1.0,
+        "mrr": 0.9839,
+        "ndcg": 0.9881,
+        "precision": 0.6226,
+        "recall": 0.9677,
+        "latency_ms": 4314.9452
+      },
+      "cases": [
+        {
+          "id": "pricing-team-annual",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#1",
+            "employee_handbook.md#5",
+            "pricing_and_plans.md#3"
+          ]
+        },
+        {
+          "id": "pricing-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "pricing-monthly-refund",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "pricing-trial-card",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#6"
+          ]
+        },
+        {
+          "id": "pricing-nonprofit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#9"
+          ]
+        },
+        {
+          "id": "pricing-sso-plan",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#4"
+          ]
+        },
+        {
+          "id": "pricing-failed-payment",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#11"
+          ]
+        },
+        {
+          "id": "security-encryption",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#2"
+          ]
+        },
+        {
+          "id": "security-backups",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "security_policy.md#10",
+            "employee_handbook.md#3",
+            "security_policy.md#2",
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "security-hipaa",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#1",
+            "security_policy.md#4",
+            "security_policy.md#0",
+            "security_policy.md#6",
+            "security_policy.md#2"
+          ]
+        },
+        {
+          "id": "security-eu-hosting",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#3"
+          ]
+        },
+        {
+          "id": "security-breach-notice",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#9",
+            "security_policy.md#10",
+            "security_policy.md#7",
+            "security_policy.md#8",
+            "security_policy.md#0"
+          ]
+        },
+        {
+          "id": "security-lockout",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#7"
+          ]
+        },
+        {
+          "id": "api-error-4291",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#2",
+            "api_guide.md#3"
+          ]
+        },
+        {
+          "id": "api-error-4012",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#3",
+            "api_guide.md#1",
+            "api_guide.md#2"
+          ]
+        },
+        {
+          "id": "api-rate-limit-business",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#2",
+            "api_guide.md#5",
+            "pricing_and_plans.md#8",
+            "service_level_agreement.md#5",
+            "security_policy.md#5"
+          ]
+        },
+        {
+          "id": "api-webhook-retries",
+          "hit": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 0.6309297535714575,
+          "retrieved": [
+            "pricing_and_plans.md#11",
+            "api_guide.md#5",
+            "security_policy.md#4",
+            "api_guide.md#2",
+            "release_notes.html#1"
+          ]
+        },
+        {
+          "id": "api-token-expiry",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#1",
+            "security_policy.md#5",
+            "security_policy.md#10",
+            "api_guide.md#7"
+          ]
+        },
+        {
+          "id": "api-v2-eol",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "api_guide.md#7",
+            "release_notes.html#1"
+          ]
+        },
+        {
+          "id": "hr-vacation",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#2",
+            "employee_handbook.md#3",
+            "employee_handbook.md#5"
+          ]
+        },
+        {
+          "id": "hr-home-office",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#4",
+            "employee_handbook.md#5"
+          ]
+        },
+        {
+          "id": "hr-meal-allowance",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#6"
+          ]
+        },
+        {
+          "id": "hr-parental",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "employee_handbook.md#3"
+          ]
+        },
+        {
+          "id": "sla-enterprise-uptime",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#5",
+            "service_level_agreement.md#0",
+            "pricing_and_plans.md#4",
+            "security_policy.md#5"
+          ]
+        },
+        {
+          "id": "sla-credit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#3",
+            "service_level_agreement.md#1",
+            "pricing_and_plans.md#4",
+            "pricing_and_plans.md#5"
+          ]
+        },
+        {
+          "id": "sla-sev1-enterprise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "service_level_agreement.md#5",
+            "service_level_agreement.md#6",
+            "security_policy.md#3",
+            "api_guide.md#2",
+            "security_policy.md#5"
+          ]
+        },
+        {
+          "id": "release-upload-limit",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#1",
+            "pricing_and_plans.md#3"
+          ]
+        },
+        {
+          "id": "release-offline",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "release_notes.html#0"
+          ]
+        },
+        {
+          "id": "followup-guests",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#3",
+            "pricing_and_plans.md#2"
+          ]
+        },
+        {
+          "id": "followup-rpo",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "security_policy.md#4",
+            "security_policy.md#10",
+            "service_level_agreement.md#6",
+            "pricing_and_plans.md#11",
+            "pricing_and_plans.md#8"
+          ]
+        },
+        {
+          "id": "pricing-paypal-false-premise",
+          "hit": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "retrieved": [
+            "pricing_and_plans.md#10"
+          ]
+        }
+      ]
+    }
+  },
+  "failures": []
+}

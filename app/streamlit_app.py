@@ -1,9 +1,16 @@
-"""Streamlit front end. Talks to the DocChat REST API (start it first: `make api`)."""
+"""Streamlit front end. Talks to the DocChat REST API.
+
+If no API answers at the default local address, the app starts one inside its own process,
+so a single `streamlit run app/streamlit_app.py` is enough (this is how the hosted demo runs).
+"""
 
 from __future__ import annotations
 
 import json
 import os
+import sys
+import threading
+import time
 from pathlib import Path
 
 import httpx
@@ -12,7 +19,10 @@ import streamlit as st
 API_URL = os.environ.get("DOCCHAT_API_URL", "http://localhost:8000").rstrip("/")
 HEADERS = {"X-API-Key": os.environ["DOCCHAT_API_KEY"]} if os.environ.get("DOCCHAT_API_KEY") \
     else {}
-RESULTS = Path(__file__).resolve().parents[1] / "evals" / "results" / "latest.json"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))  # run from a fresh clone without `pip install -e .`
+RESULTS = ROOT / "evals" / "results" / "latest.json"
+LOCAL_URLS = {"http://localhost:8000", "http://127.0.0.1:8000"}
 MODES = ["hybrid_rerank", "hybrid", "dense", "sparse"]
 
 st.set_page_config(page_title="DocChat", page_icon="📚", layout="wide")
@@ -24,12 +34,41 @@ def api(method: str, path: str, **kwargs):
     return r.json()
 
 
-try:
-    health = api("GET", "/health")
-except httpx.HTTPError:
+def reach_api() -> dict | None:
+    try:
+        return api("GET", "/health")
+    except httpx.HTTPError:
+        return None
+
+
+@st.cache_resource(show_spinner="Starting DocChat. The first start downloads the search "
+                                "models and indexes the documents, about a minute...")
+def start_embedded_api() -> None:
+    import uvicorn
+
+    from docchat.api import app as api_app
+    from docchat.api import get_system
+
+    get_system()  # load the models and the index before the first request arrives
+    port = int(API_URL.rsplit(":", 1)[1])
+    server = uvicorn.Server(uvicorn.Config(api_app, host="127.0.0.1", port=port,
+                                           log_level="warning"))
+    threading.Thread(target=server.run, daemon=True).start()
+    for _ in range(150):
+        if reach_api():
+            return
+        time.sleep(0.2)
+
+
+health = reach_api()
+if health is None and API_URL in LOCAL_URLS:
+    start_embedded_api()
+    health = reach_api()
+if health is None:
     st.error(f"Cannot reach the DocChat API at {API_URL}. Start it with `make api` "
              "(or `uvicorn docchat.api:app`).")
     st.stop()
+demo = health.get("demo_mode", False)
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
@@ -123,9 +162,15 @@ with chat_tab:
 
 # ---------------------------------------------------------------- documents
 with docs_tab:
-    uploads = st.file_uploader("Upload PDF, DOCX, Markdown, TXT or HTML",
-                               type=["pdf", "docx", "md", "txt", "html", "htm"],
-                               accept_multiple_files=True)
+    if demo:
+        st.info("This public demo is read-only: it holds six sample documents about a "
+                "fictional company, Kestrelbase. Ask about refunds, the API rate limit, "
+                "backups or the SLA. To chat with your own files, run DocChat locally.")
+        uploads = None
+    else:
+        uploads = st.file_uploader("Upload PDF, DOCX, Markdown, TXT or HTML",
+                                   type=["pdf", "docx", "md", "txt", "html", "htm"],
+                                   accept_multiple_files=True)
     if uploads and st.button(f"Index {len(uploads)} file(s)", type="primary"):
         with st.spinner("Parsing, chunking and embedding…"):
             files = [("files", (u.name, u.getvalue())) for u in uploads]
@@ -137,7 +182,8 @@ with docs_tab:
     if docs:
         st.dataframe([{k: d[k] for k in ("source", "title", "chunks", "pages")} for d in docs],
                      width="stretch", hide_index=True)
-        target = st.selectbox("Delete a document", [""] + [d["source"] for d in docs])
+        target = None if demo else st.selectbox("Delete a document",
+                                                [""] + [d["source"] for d in docs])
         if target and st.button(f"Delete {target}"):
             api("DELETE", f"/documents/{target}")
             st.rerun()

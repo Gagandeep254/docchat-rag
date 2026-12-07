@@ -132,3 +132,25 @@ def test_grouped_citations_are_split_and_listed():
     assert split_grouped_citations("A [1,3] B [2]") == "A [1][3] B [2]"
     # A grouped marker with a made-up source keeps only the real one.
     assert finalize("Rate limit exceeded [1, 7].", n_sources=2) == "Rate limit exceeded [1]."
+
+
+def test_demo_mode_is_read_only(make_system, monkeypatch):
+    system = make_system()
+    system.ingest_path(DOCS)
+    monkeypatch.setattr(api, "get_system", lambda: system)
+    monkeypatch.setattr(api, "get_settings", lambda: system.settings.model_copy(
+        update={"demo_mode": True}))
+    client = TestClient(api.app)
+    assert client.get("/health").json()["demo_mode"] is True
+    upload = client.post("/documents", files=[("files", ("x.md", b"# Hi\nhello"))])
+    assert upload.status_code == 403 and "read-only" in upload.json()["detail"]
+    assert client.delete("/documents/security_policy.md").status_code == 403
+    assert len(client.get("/documents").json()) == 6  # nothing was added or removed
+
+
+def test_demo_mode_indexes_the_sample_documents_on_start(settings, monkeypatch):
+    demo = settings.model_copy(update={"demo_mode": True, "demo_docs": DOCS})
+    monkeypatch.setattr(api, "get_settings", lambda: demo)
+    system = api.get_system.__wrapped__()  # bypass the cache: build a fresh system
+    assert {d["source"] for d in system.store.list_documents()} >= {"pricing_and_plans.md",
+                                                                    "api_guide.md"}

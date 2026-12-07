@@ -84,6 +84,10 @@ class Settings(BaseSettings):
 
     # --- API -------------------------------------------------------------------
     api_key: str | None = None  # when set, the REST API requires an X-API-Key header
+    # Public demo: indexes the sample documents on start and refuses uploads and deletes,
+    # so visitors can ask questions but can't change what everyone else sees.
+    demo_mode: bool = False
+    demo_docs: Path = PROJECT_ROOT / "data" / "docs"
 
     # --- Observability ---------------------------------------------------------
     save_traces: bool = True
