@@ -180,7 +180,10 @@ with docs_tab:
                                 f"{r.get('chunks', '')} {r.get('error', '')}")
         st.rerun()
     if docs:
-        st.dataframe([{k: d[k] for k in ("source", "title", "chunks", "pages")} for d in docs],
+        columns = ["source", "title", "chunks"]
+        if any(d["pages"] for d in docs):  # only PDFs have page numbers
+            columns.append("pages")
+        st.dataframe([{k: d[k] for k in columns} for d in docs],
                      width="stretch", hide_index=True)
         target = None if demo else st.selectbox("Delete a document",
                                                 [""] + [d["source"] for d in docs])
